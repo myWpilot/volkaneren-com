@@ -235,6 +235,10 @@ body{font-family:'Source Sans 3',-apple-system,BlinkMacSystemFont,'Segoe UI',san
 .ltab{padding:5px 14px;border:none;background:none;border-radius:18px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;color:var(--tm);transition:all .25s;}
 .ltab.act{background:var(--pr);color:white;box-shadow:0 1px 4px rgba(26,46,74,.25);}
 
+/* GEO NAV LINK */
+.geo-nav-link{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:20px;color:white;text-decoration:none;font-size:12px;font-weight:600;transition:all .2s;white-space:nowrap;margin-left:auto;}
+.geo-nav-link:hover{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.4);}
+.geo-nav-link .geo-badge{background:linear-gradient(135deg,#2DD4BF,#60B4F6);color:white;font-size:9px;font-weight:700;padding:1px 5px;border-radius:8px;margin-left:2px;letter-spacing:.3px;}
 @media(max-width:800px){
   .layout{grid-template-columns:1fr;}
   .layout-3col{grid-template-columns:1fr;}
@@ -286,6 +290,7 @@ body{font-family:'Source Sans 3',-apple-system,BlinkMacSystemFont,'Segoe UI',san
     <button class="mtab" onclick="setMode('bilgi',this)" id="mtab-bilgi">📚 Bilgi Bankası</button>
   </div>
 
+  <a href="/geo" class="geo-nav-link" id="geo-nav-a">🤖 <span id="geo-nav-txt">GEO Danışmanlık</span> <span class="geo-badge" id="geo-nav-badge">YENİ</span></a>
   <div class="lang-wrap">
     <div class="lang-toggle">
       <button class="ltab act" onclick="setLang('tr',this)" id="ltab-tr">TR</button>
@@ -1185,6 +1190,12 @@ function applyLang() {
 
   // Re-render channels with new language labels
   renderChannels();
+
+  // GEO nav link text
+  const geoTxt = document.getElementById('geo-nav-txt');
+  const geoBadge = document.getElementById('geo-nav-badge');
+  if(geoTxt) geoTxt.textContent = curLang==='tr' ? 'GEO Danışmanlık' : 'GEO Consulting';
+  if(geoBadge) geoBadge.textContent = curLang==='tr' ? 'YENİ' : 'NEW';
 }
 
 // ===== INIT =====
