@@ -235,10 +235,12 @@ body{font-family:'Source Sans 3',-apple-system,BlinkMacSystemFont,'Segoe UI',san
 .ltab{padding:5px 14px;border:none;background:none;border-radius:18px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;color:var(--tm);transition:all .25s;}
 .ltab.act{background:var(--pr);color:white;box-shadow:0 1px 4px rgba(26,46,74,.25);}
 
-/* GEO NAV LINK */
-.geo-nav-link{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:20px;color:white;text-decoration:none;font-size:12px;font-weight:600;transition:all .2s;white-space:nowrap;margin-left:auto;}
-.geo-nav-link:hover{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.4);}
-.geo-nav-link .geo-badge{background:linear-gradient(135deg,#2DD4BF,#60B4F6);color:white;font-size:9px;font-weight:700;padding:1px 5px;border-radius:8px;margin-left:2px;letter-spacing:.3px;}
+/* GEO BANNER */
+.geo-banner{display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(90deg,rgba(45,212,191,.15),rgba(96,180,246,.15));border-top:1px solid rgba(255,255,255,.1);padding:8px 20px;text-decoration:none;}
+.geo-banner:hover{background:linear-gradient(90deg,rgba(45,212,191,.25),rgba(96,180,246,.25));}
+.geo-banner-txt{color:white;font-size:12px;font-weight:600;}
+.geo-banner-badge{background:linear-gradient(135deg,#2DD4BF,#60B4F6);color:white;font-size:9px;font-weight:700;padding:2px 7px;border-radius:10px;letter-spacing:.4px;}
+.geo-banner-arrow{color:rgba(255,255,255,.7);font-size:14px;}
 @media(max-width:800px){
   .layout{grid-template-columns:1fr;}
   .layout-3col{grid-template-columns:1fr;}
@@ -290,7 +292,6 @@ body{font-family:'Source Sans 3',-apple-system,BlinkMacSystemFont,'Segoe UI',san
     <button class="mtab" onclick="setMode('bilgi',this)" id="mtab-bilgi">📚 Bilgi Bankası</button>
   </div>
 
-  <a href="/geo" class="geo-nav-link" id="geo-nav-a">🤖 <span id="geo-nav-txt">GEO Danışmanlık</span> <span class="geo-badge" id="geo-nav-badge">YENİ</span></a>
   <div class="lang-wrap">
     <div class="lang-toggle">
       <button class="ltab act" onclick="setLang('tr',this)" id="ltab-tr">TR</button>
@@ -298,6 +299,14 @@ body{font-family:'Source Sans 3',-apple-system,BlinkMacSystemFont,'Segoe UI',san
     </div>
   </div>
 </div>
+
+<!-- GEO BANNER -->
+<a href="/geo" class="geo-banner" id="geo-banner-a">
+  <span>🤖</span>
+  <span class="geo-banner-txt" id="geo-banner-txt">Web siteniz ChatGPT'de görünüyor mu? — GEO Danışmanlık</span>
+  <span class="geo-banner-badge" id="geo-banner-badge">YENİ</span>
+  <span class="geo-banner-arrow">→</span>
+</a>
 
 <main class="main">
 
@@ -1192,9 +1201,9 @@ function applyLang() {
   renderChannels();
 
   // GEO nav link text
-  const geoTxt = document.getElementById('geo-nav-txt');
-  const geoBadge = document.getElementById('geo-nav-badge');
-  if(geoTxt) geoTxt.textContent = curLang==='tr' ? 'GEO Danışmanlık' : 'GEO Consulting';
+  const geoTxt = document.getElementById('geo-banner-txt');
+  const geoBadge = document.getElementById('geo-banner-badge');
+  if(geoTxt) geoTxt.textContent = curLang==='tr' ? 'Web siteniz ChatGPT\'de görünüyor mu? — GEO Danışmanlık' : 'Is your website visible on ChatGPT? — GEO Consulting';
   if(geoBadge) geoBadge.textContent = curLang==='tr' ? 'YENİ' : 'NEW';
 }
 
